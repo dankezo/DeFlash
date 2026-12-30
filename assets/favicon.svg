@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"
+     viewBox="0 0 512 512" role="img" aria-label="DeFlash">
+<rect width="512" height="512" rx="112" fill="#0B1220"/><rect x="10" y="10" width="492" height="492" rx="104" fill="none" stroke="#1E3A5F" stroke-width="3"/>
+<defs>
+<linearGradient id="bolt-main" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFD60A"/>
+<stop offset="0.55" stop-color="#FF9E00"/>
+<stop offset="1" stop-color="#FF6B00"/>
+</linearGradient>
+</defs>
+<path d="M300 40 L124 300 L226 300 L196 472 L392 196 L282 196 Z"
+      fill="url(#bolt-main)" stroke="url(#bolt-main)" stroke-width="18"
+      stroke-linejoin="round"/>
+<path d="M196 268 L244 300 L196 332" fill="none" stroke="#0B1220" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><rect x="262" y="318" width="58" height="26" rx="13" fill="#0B1220"/>
+</svg>

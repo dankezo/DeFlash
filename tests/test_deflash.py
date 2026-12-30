@@ -100,6 +100,26 @@ def main():
                 ".gitattributes", "PSScriptAnalyzerSettings.psd1",
                 ".github/workflows/ci.yml", "docs/ARCHITECTURE.md"]:
         check(f"repo file {rel}", (ROOT / rel).exists())
+    for rel in ["assets/logo.svg", "assets/logo-dark.svg",
+                "assets/logo-light.svg", "assets/favicon.svg",
+                "assets/banner.svg", "tools/New-DeFlashLogo.ps1"]:
+        check(f"brand file {rel}", (ROOT / rel).exists())
+    for rel in ["assets/logo.svg", "assets/logo-dark.svg",
+                "assets/logo-light.svg", "assets/favicon.svg",
+                "assets/banner.svg"]:
+        svg = (ROOT / rel).read_text(encoding="utf-8")
+        check(f"{rel} is svg with bolt path",
+              svg.lstrip().startswith("<svg") and "M300 40" in svg)
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    check("README banner", "assets/banner.svg" in readme)
+    for lang in ["README.vi.md", "README.zh-CN.md", "README.ja.md",
+                 "README.es.md"]:
+        check(f"i18n {lang} exists", (ROOT / lang).exists())
+        check(f"README links {lang}", lang in readme)
+        if (ROOT / lang).exists():
+            text = (ROOT / lang).read_text(encoding="utf-8")
+            check(f"{lang} banner + benchmark",
+                  "assets/banner.svg" in text and "17,195" in text)
     adrs = sorted((ROOT / "docs/adr").glob("*.md"))
     check("at least 3 ADRs", len(adrs) >= 3, str(len(adrs)))
 
