@@ -1,0 +1,18 @@
+# Plan runtime state (ledgers contain local paths; never commit)
+.plan-ledger/
+*.jsonl
+
+# PowerShell / editor
+*.ps1xml.bak
+.vscode/
+.idea/
+
+# Python tests
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini

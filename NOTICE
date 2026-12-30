@@ -1,0 +1,25 @@
+# NOTICE
+
+DeFlash is original work by Danny Phan, MIT licensed (see LICENSE).
+It adopts *mechanisms* (not copied text or code) from these MIT-licensed
+projects and public write-ups; credit where the ideas came from:
+
+- ponytail (DietrichGebert/ponytail, MIT) - the laziness ladder: YAGNI,
+  reuse before writing, stdlib/native before dependencies, shortest working
+  diff, deletion over addition, lite/full/ultra intensity, and the rule that
+  lazy never cuts validation, security, or accessibility. DeFlash re-aims
+  the ladder at *process* (how much work to do) instead of only code.
+- shadcn/improve - strong planner, weakest-executor plans, STOP conditions,
+  drift checks before mutation.
+- obra/superpowers - bite-sized steps, no placeholders,
+  verification-before-completion, TDD as a workflow step.
+- anvil-plan-spec - separating intent vs authorisation vs implementation,
+  and the Ready gate (no execution without a stated proof of done).
+- manusco/resonance - four-state results, transactional journal (ledger).
+- Anthropic Agent Skills specification - progressive disclosure: scripts on
+  disk, references on demand, small always-loaded core.
+- PSScriptAnalyzer - lint rules that catch real PowerShell bugs.
+
+Conflict-resolution rule (DeFlash's own): user intent and safety outrank
+the ladder; the ladder decides *how much*; the pipeline decides *how*,
+scaled by risk tier. See docs/ARCHITECTURE.md and ADR-0004.
