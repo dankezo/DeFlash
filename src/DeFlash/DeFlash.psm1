@@ -136,7 +136,7 @@ function New-DeFlashPlan {
         -ScopeIn 'src\parser.ps1' -NonScope 'No API changes' `
         -Validation 'npm test exits 0' | Set-Content plan.md -Encoding UTF8
     #>
-    [CmdletBinding()]
+    [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)][string]$Name,
         [Parameter(Mandatory = $true)]
@@ -149,6 +149,7 @@ function New-DeFlashPlan {
         [string]$StopIf = 'Baseline is dirty or a precondition fact is false',
         [int]$LadderRung = 6
     )
+    if (-not $PSCmdlet.ShouldProcess($Name, 'Generate DeFlash plan skeleton')) { return }
     $stageMap = @{
         check   = @('CHECK','AUDIT','TEST','VERIFY')
         fix     = @('CHECK','TEST','BACKUP','EXECUTE','TEST','VERIFY','ROLLBACK')
